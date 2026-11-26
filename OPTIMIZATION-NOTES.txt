@@ -1,0 +1,24 @@
+ZEN CABS - DEVELOPMENT PERFORMANCE OPTIMIZATIONS
+
+Changes made:
+1. vite-plugin-singlefile now runs only during production build, not npm run dev.
+2. Entire admin app is lazy-loaded; normal website users do not load admin code.
+3. Individual admin pages are lazy-loaded by route.
+4. Recharts loads only when Dashboard is opened.
+5. XLSX loads only when Excel export is clicked.
+6. jsPDF + jspdf-autotable load only when PDF export is clicked.
+7. CSV export no longer depends on XLSX.
+8. Vite ignores .git and dist while watching files.
+9. React StrictMode is disabled in this local-dev build to avoid duplicate development effects/API calls.
+
+Recommended use:
+  npm ci
+  npm run dev
+
+If you previously had node_modules from an older/broken install:
+Windows PowerShell:
+  Remove-Item -Recurse -Force node_modules
+  npm ci
+  npm run dev
+
+Keep VS Code extensions to a reasonable minimum and avoid opening multiple dev servers for the same project.

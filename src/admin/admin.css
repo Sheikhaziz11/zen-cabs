@@ -1,0 +1,138 @@
+:root {
+  --zc-yellow: #ffc400;
+  --zc-yellow-deep: #e8ae00;
+  --zc-ink: #111111;
+  --zc-grey: #5b5b5b;
+  --zc-line: #ececec;
+  --zc-soft: #fff9e6;
+  --zc-danger: #d8372a;
+}
+
+.zc-admin-loading,
+.zc-admin-error {
+  padding: 40px;
+  text-align: center;
+  color: var(--zc-grey);
+  font-weight: 600;
+}
+.zc-admin-error { color: var(--zc-danger); }
+
+/* login */
+.zc-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--zc-soft); padding: 24px; }
+.zc-login-card { background: #fff; border: 1px solid var(--zc-line); border-radius: 18px; padding: 32px; width: 100%; max-width: 360px; box-shadow: 0 20px 44px rgba(0,0,0,.08); }
+.zc-login-brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px; margin-bottom: 18px; }
+.zc-login-sq { width: 12px; height: 12px; background: var(--zc-yellow); border: 2px solid var(--zc-ink); transform: rotate(45deg); display: inline-block; }
+.zc-login-admin { color: var(--zc-grey); font-weight: 700; font-size: 12px; }
+.zc-login-card h1 { font-size: 22px; margin: 0 0 6px; }
+.zc-login-card p { color: var(--zc-grey); font-size: 13px; margin: 0 0 20px; }
+.zc-login-card label { display: block; margin-bottom: 14px; font-size: 12px; font-weight: 700; color: var(--zc-grey); }
+.zc-login-card input { width: 100%; margin-top: 6px; padding: 11px 12px; border: 1.5px solid var(--zc-line); border-radius: 9px; font-size: 14px; }
+.zc-login-card button { width: 100%; background: var(--zc-yellow); border: 2px solid var(--zc-ink); border-radius: 100px; padding: 12px; font-weight: 800; cursor: pointer; margin-top: 6px; }
+.zc-login-error { background: #fdeceb; color: var(--zc-danger); padding: 10px 12px; border-radius: 8px; font-size: 12.5px; margin-bottom: 12px; font-weight: 600; }
+
+/* shell */
+.zc-admin-shell { display: flex; min-height: 100vh; background: #fafafa; }
+.zc-admin-sidebar { width: 220px; background: var(--zc-ink); color: #fff; display: flex; flex-direction: column; padding: 20px 14px; flex: none; }
+.zc-admin-brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px; margin-bottom: 24px; padding: 0 6px; }
+.zc-admin-sidebar nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.zc-admin-sidebar nav button { display: flex; align-items: center; gap: 10px; background: none; border: none; color: #ccc; padding: 11px 12px; border-radius: 10px; text-align: left; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.zc-admin-sidebar nav button.active { background: var(--zc-yellow); color: var(--zc-ink); }
+.zc-admin-logout { background: none; border: 1px solid #333; color: #ccc; padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+.zc-admin-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 70; }
+
+.zc-admin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.zc-admin-topbar { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--zc-line); position: sticky; top: 0; z-index: 10; }
+.zc-admin-topbar-title { font-weight: 800; font-size: 15px; flex: 1; }
+.zc-admin-burger { display: none; background: none; border: none; font-size: 20px; cursor: pointer; }
+.zc-admin-view-site { font-size: 12.5px; font-weight: 700; color: var(--zc-grey); text-decoration: none; }
+.zc-admin-content { padding: 20px; flex: 1; }
+
+@media (max-width: 900px) {
+  .zc-admin-sidebar { position: fixed; left: -240px; top: 0; bottom: 0; z-index: 80; transition: left .2s; }
+  .zc-admin-sidebar.open { left: 0; }
+  .zc-admin-burger { display: block; }
+}
+
+/* stat cards */
+.zc-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.zc-stat-grid--reports { grid-template-columns: repeat(4, 1fr); }
+.zc-stat-card { background: #fff; border: 1px solid var(--zc-line); border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.03); }
+.zc-stat-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--zc-grey); letter-spacing: .03em; }
+.zc-stat-value { font-size: 24px; font-weight: 900; margin-top: 6px; }
+.zc-stat-revenue { font-size: 12px; color: var(--zc-yellow-deep); font-weight: 800; margin-top: 2px; }
+@media (max-width: 900px) { .zc-stat-grid, .zc-stat-grid--reports { grid-template-columns: 1fr 1fr; } }
+
+.zc-dash-split { display: grid; grid-template-columns: 1.3fr .7fr; gap: 16px; margin-bottom: 16px; }
+@media (max-width: 900px) { .zc-dash-split { grid-template-columns: 1fr; } }
+.zc-panel { background: #fff; border: 1px solid var(--zc-line); border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.03); }
+.zc-panel h3 { font-size: 14px; margin: 0 0 12px; }
+.zc-panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.zc-trend-toggle { display: flex; gap: 6px; }
+.zc-trend-toggle button { border: 1px solid var(--zc-line); background: #fff; border-radius: 100px; padding: 5px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.zc-trend-toggle button.active { background: var(--zc-ink); color: var(--zc-yellow); border-color: var(--zc-ink); }
+.zc-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 11.5px; font-weight: 600; }
+.zc-legend div { display: flex; align-items: center; gap: 6px; }
+.zc-legend span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+/* bookings */
+.zc-bookings-head { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+.zc-search { flex: 1; min-width: 220px; }
+.zc-search input { width: 100%; padding: 11px 14px; border: 1px solid var(--zc-line); border-radius: 10px; font-size: 13.5px; }
+.zc-bookings-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.zc-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.zc-filters select, .zc-filters input { padding: 9px 10px; border: 1px solid var(--zc-line); border-radius: 8px; font-size: 12.5px; }
+
+.zc-btn-solid, .zc-btn-ghost, .zc-btn-danger, .zc-btn-danger-outline { border-radius: 100px; padding: 10px 18px; font-weight: 800; font-size: 13px; cursor: pointer; border: 2px solid transparent; }
+.zc-btn-solid { background: var(--zc-yellow); border-color: var(--zc-ink); color: var(--zc-ink); }
+.zc-btn-ghost { background: #fff; border-color: var(--zc-line); color: var(--zc-ink); }
+.zc-btn-danger { background: var(--zc-danger); color: #fff; }
+.zc-btn-danger-outline { background: #fff; border-color: var(--zc-danger); color: var(--zc-danger); }
+
+.zc-booking-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.zc-booking-card { background: #fff; border: 1px solid var(--zc-line); border-radius: 14px; padding: 14px; font-size: 12.5px; }
+.zc-booking-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.zc-booking-card-row { display: flex; justify-content: space-between; margin-top: 6px; color: var(--zc-grey); }
+.zc-booking-card-route { margin-top: 6px; font-weight: 700; }
+.zc-booking-card-actions { display: flex; gap: 8px; margin-top: 12px; }
+.zc-booking-card-actions button { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--zc-line); background: #fff; font-weight: 700; cursor: pointer; font-size: 12px; }
+.zc-booking-card-actions button.danger { color: var(--zc-danger); border-color: #f3c9c5; }
+
+.zc-pill { font-size: 9.5px; font-weight: 800; padding: 4px 9px; border-radius: 100px; text-transform: uppercase; }
+.zc-pill-pending { background: #fff1cf; color: #a86a00; }
+.zc-pill-confirmed { background: #e3edff; color: #1a4fb0; }
+.zc-pill-completed { background: #dff5e3; color: #1b8a3a; }
+.zc-pill-cancelled { background: #fdeceb; color: var(--zc-danger); }
+
+.zc-pagination { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; font-size: 12.5px; font-weight: 700; }
+.zc-pagination button { border: 1px solid var(--zc-line); background: #fff; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+.zc-pagination button:disabled { opacity: .4; cursor: not-allowed; }
+
+.zc-empty { text-align: center; padding: 40px; color: var(--zc-grey); font-weight: 600; }
+.zc-danger-zone { margin-top: 28px; padding-top: 20px; border-top: 1px dashed var(--zc-line); text-align: right; }
+
+/* modals */
+.zc-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.zc-modal { background: #fff; border-radius: 16px; padding: 24px; width: 100%; max-width: 420px; }
+.zc-modal-wide { max-width: 440px; }
+.zc-modal-form { max-width: 560px; max-height: 88vh; overflow-y: auto; }
+.zc-modal h3 { margin: 0 0 10px; font-size: 17px; }
+.zc-modal p { color: var(--zc-grey); font-size: 13.5px; line-height: 1.6; margin: 0 0 16px; }
+.zc-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+.zc-modal-actions--col { flex-direction: column; }
+.zc-modal-actions--col button { width: 100%; }
+
+.zc-form-grid fieldset { border: none; padding: 0; margin: 0 0 16px; }
+.zc-form-grid legend { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--zc-grey); margin-bottom: 8px; letter-spacing: .04em; }
+.zc-form-grid label { display: block; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--zc-grey); }
+.zc-form-grid input, .zc-form-grid select, .zc-form-grid textarea { width: 100%; margin-top: 5px; padding: 10px 11px; border: 1.5px solid var(--zc-line); border-radius: 8px; font-size: 13.5px; font-family: inherit; }
+.zc-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .zc-form-row { grid-template-columns: 1fr; } }
+
+/* reports */
+.zc-mini-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.zc-mini-table th { text-align: left; padding: 8px; background: var(--zc-soft); font-size: 10.5px; text-transform: uppercase; color: var(--zc-grey); }
+.zc-mini-table td { padding: 8px; border-bottom: 1px solid var(--zc-line); }
+.zc-export-row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+
+.zc-settings { display: grid; gap: 16px; max-width: 520px; }
+.zc-settings-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--zc-line); margin-bottom: 14px; }

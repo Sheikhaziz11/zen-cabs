@@ -1,0 +1,18 @@
+ZEN CABS LOCAL ADMIN LOGIN
+
+Admin URL:
+http://localhost:5173/#/admin
+
+Email:
+admin@zencabs.com
+
+Password:
+admin123
+
+Run the project:
+1. npm install
+2. npm run dev
+3. Open http://localhost:5173/#/admin
+
+This build works without Supabase for local development.
+When Supabase is not configured, bookings are stored in your browser's localStorage.
